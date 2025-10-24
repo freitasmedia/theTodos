@@ -21,3 +21,7 @@
   color: lightcoral;
   font-size: 5rem;
 }
+
+#app li {
+  background-color: lightblue;
+}
