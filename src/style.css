@@ -25,3 +25,7 @@
 #app li {
   background-color: lightblue;
 }
+
+.done {
+  opacity: 0.5;
+}
