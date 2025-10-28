@@ -13,80 +13,23 @@
     </div>
 
     <div id="app">
-      <ul class="list-group">
-        <li
-          id="item-1"
-          class="list-group-item d-flex align-items-center justify-content-center"
-        >
-          <label id="item-1-label" class="form-check-label" for="firstcheckbox"
-            >Städa lägenheten</label
-          >
-          <input
-            class="form-check-input ms-3"
-            type="checkbox"
-            value=""
-            id="firstcheckbox"
-          />
-        </li>
-        <li
-          id="item-2"
-          class="list-group-item d-flex align-items-center justify-content-center"
-        >
-          <label id="item-2-label" class="form-check-label" for="secondcheckbox"
-            >Tvätta kläder</label
-          >
-          <input
-            class="form-check-input ms-3"
-            type="checkbox"
-            value=""
-            id="secondcheckbox"
-          />
-        </li>
-        <li
-          id="item-3"
-          class="list-group-item d-flex align-items-center justify-content-center"
-        >
-          <label id="item-3-label" class="form-check-label" for="thirdcheckbox"
-            >Handla matvaror</label
-          >
-          <input
-            class="form-check-input ms-3"
-            type="checkbox"
-            value=""
-            id="thirdcheckbox"
-          />
-        </li>
-        <li
-          id="item-4"
-          class="list-group-item d-flex align-items-center justify-content-center"
-        >
-          <label id="item-4-label" class="form-check-label" for="fourthcheckbox"
-            >Byta däck på bilen</label
-          >
-          <input
-            class="form-check-input ms-3"
-            type="checkbox"
-            value=""
-            id="fourthcheckbox"
-          />
-        </li>
-        <li
-          id="item-5"
-          class="list-group-item d-flex align-items-center justify-content-center"
-        >
-          <label id="item-5-label" class="form-check-label" for="fifthcheckbox"
-            >Koda lite JavaScript</label
-          >
-          <input
-            class="form-check-input ms-3"
-            type="checkbox"
-            value=""
-            id="fifthcheckbox"
-          />
-        </li>
-      </ul>
+      <ul id="doList" class="list-group"></ul>
     </div>
+    <div id="doInput" class="d-flex justify-content-center mt-3">
+      <input id="newTodo" type="text" placeholder="Skriv en To Do" class="form-control me-2">
+      <button id="addBtn" class="btn btn-success">Lägg till</button>
+    </div>
+          <div
+      id="btnContainer"
+      class="d-flex align-items-center justify-content-center">
+      <button id="deleteAll" class="btn btn-danger">DELTE ALL</button>
+      
 
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
+
+
+           
+    
+

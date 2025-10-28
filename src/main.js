@@ -1,33 +1,66 @@
 import "./style.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-//Hämta checkboxarna och items
+//Hämta element
 
-const checkbox1 = document.getElementById("firstcheckbox");
-const item1 = document.getElementById("item-1");
+const app = document.getElementById("app");
+const addBtn = document.getElementById("addBtn");
+const input = document.getElementById("newTodo");
+const deleteAllBtn = document.getElementById("deleteAll");
 
-const checkbox2 = document.getElementById("secondcheckbox");
-const item2 = document.getElementById("item-2");
+// Skapa UL
 
-const checkbox3 = document.getElementById("thirdcheckbox");
-const item3 = document.getElementById("item-3");
+const ul = document.getElementById("doList");
+ul.className = "todoList";
 
-const checkbox4 = document.getElementById("fourthcheckbox");
-const item4 = document.getElementById("item-4");
+const div = document.createElement("div");
+div.className = "todoResult";
 
-const checkbox5 = document.getElementById("fifthcheckbox");
-const item5 = document.getElementById("item-5");
+div.appendChild(ul);
+app.appendChild(div);
 
-//Listor
+//Lägg till To Do's
 
-let checkboxes = [checkbox1, checkbox2, checkbox3, checkbox4, checkbox5];
+addBtn.addEventListener("click", () => {
+  const listItem = input.value;
 
-//Ta bort klickade to do's
+  if (listItem !== "") {
+    const li = document.createElement("li");
+    li.className =
+      "list-group-item d-flex justify-content-between align-items-center";
+    li.innerHTML = listItem;
 
-checkboxes.forEach((checkbox) => {
-  checkbox.addEventListener("change", () => {
-    if (checkbox.checked) {
-      checkbox.closest("li").remove();
-    }
-  });
+    const doneBtn = document.createElement("button");
+    doneBtn.textContent = "Klar";
+    doneBtn.className = "btn btn-success btn-sm";
+
+    const undoBtn = document.createElement("button");
+    undoBtn.textContent = "Gör om";
+    undoBtn.className = "btn btn-danger btn-sm";
+
+    const btnContainer = document.createElement("div");
+    btnContainer.className = "d-flex gap-2";
+    btnContainer.appendChild(undoBtn);
+    btnContainer.appendChild(doneBtn);
+
+    li.appendChild(btnContainer);
+    ul.appendChild(li);
+
+    doneBtn.addEventListener("click", () => {
+      li.style.opacity = "0.5";
+
+      undoBtn.addEventListener("click", () => {
+        li.style.opacity = 1.05;
+      });
+    });
+    input.value = "";
+  }
 });
+
+//Ta bort hela listan
+
+deleteAllBtn.addEventListener("click", () => {
+  ul.innerHTML = "";
+});
+
+//Ta bort enskilda

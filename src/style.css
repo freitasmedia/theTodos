@@ -29,3 +29,8 @@
 .done {
   opacity: 0.5;
 }
+
+#btnContainer {
+  background-color: lightblue;
+  padding: 2rem;
+}
