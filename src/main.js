@@ -27,7 +27,7 @@ addBtn.addEventListener("click", () => {
   if (listItem !== "") {
     const li = document.createElement("li");
     li.className =
-      "list-group-item d-flex justify-content-between align-items-center";
+      "list-group-item d-flex justify-content-between align-items-center m-3";
     li.innerHTML = listItem;
 
     const doneBtn = document.createElement("button");
