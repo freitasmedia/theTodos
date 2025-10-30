@@ -60,7 +60,7 @@ function renderTodos() {
     doneBtn.addEventListener("click", () => {
       todos[index].done = !todos[index].done;
       renderTodos();
-      console.log(todos);
+      console.table(todos);
     });
 
     deleteBtn.addEventListener("click", () => {
@@ -68,7 +68,7 @@ function renderTodos() {
       doneTodos.push(todos[index]);
       todos.splice(index, 1);
       renderTodos();
-      console.log("Borttagna uppgifter: ", doneTodos);
+      console.log(doneTodos);
     });
   });
 }
