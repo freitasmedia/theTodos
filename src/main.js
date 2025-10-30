@@ -7,52 +7,76 @@ const app = document.getElementById("app");
 const addBtn = document.getElementById("addBtn");
 const input = document.getElementById("newTodo");
 const deleteAllBtn = document.getElementById("deleteAll");
-
-// Skapa UL
-
 const ul = document.getElementById("doList");
-ul.className = "todoList";
 
-const div = document.createElement("div");
-div.className = "todoResult";
+// Todo-klass
 
-div.appendChild(ul);
-app.appendChild(div);
+class Todo {
+  text;
+  done;
 
-//Lägg till To Do's
+  constructor(text, done = false) {
+    this.text = text;
+    this.done = done;
+  }
+}
 
-addBtn.addEventListener("click", () => {
-  const listItem = input.value;
+let todos = [];
 
-  if (listItem !== "") {
+//Rendera listan
+
+function renderTodos() {
+  ul.innerHTML = "";
+
+  todos.forEach((todo, index) => {
     const li = document.createElement("li");
     li.className =
       "list-group-item d-flex justify-content-between align-items-center m-3";
-    li.innerHTML = listItem;
+    li.textContent = todo.text;
+
+    if (todo.done) {
+      li.style.opacity = "0.5";
+    }
 
     const doneBtn = document.createElement("button");
-    doneBtn.textContent = "Klar";
-    doneBtn.className = "btn btn-success btn-sm";
+    doneBtn.textContent = todo.done ? "Gör om" : "Klar";
+    doneBtn.className = todo.done
+      ? "btn btn-danger btn-sm"
+      : "btn btn-success btn-sm";
 
-    const undoBtn = document.createElement("button");
-    undoBtn.textContent = "Gör om";
-    undoBtn.className = "btn btn-danger btn-sm";
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Ta bort";
+    deleteBtn.className = "btn btn-outline-secondary btn-sm";
 
     const btnContainer = document.createElement("div");
     btnContainer.className = "d-flex gap-2";
-    btnContainer.appendChild(undoBtn);
     btnContainer.appendChild(doneBtn);
+    btnContainer.appendChild(deleteBtn);
 
     li.appendChild(btnContainer);
     ul.appendChild(li);
 
     doneBtn.addEventListener("click", () => {
-      li.style.opacity = "0.5";
-
-      undoBtn.addEventListener("click", () => {
-        li.style.opacity = 1.05;
-      });
+      todos[index].done = !todos[index].done;
+      renderTodos();
+      console.log(todos);
     });
+
+    deleteBtn.addEventListener("click", () => {
+      todos.splice(index, 1);
+      renderTodos();
+    });
+  });
+}
+//Lägg till To Do's
+
+addBtn.addEventListener("click", () => {
+  const text = input.value.trim();
+
+  if (text !== "") {
+    const newTodo = new Todo(text);
+    todos.push(newTodo);
+    renderTodos();
     input.value = "";
   }
 });
@@ -60,7 +84,32 @@ addBtn.addEventListener("click", () => {
 //Ta bort hela listan
 
 deleteAllBtn.addEventListener("click", () => {
-  ul.innerHTML = "";
+  todos = [];
+  renderTodos();
 });
 
 //Ta bort enskilda
+
+// const undoBtn = document.createElement("button");
+// undoBtn.textContent = "Gör om";
+// undoBtn.className = "btn btn-danger btn-sm";
+
+// const btnContainer = document.createElement("div");
+// btnContainer.className = "d-flex gap-2";
+// btnContainer.appendChild(undoBtn);
+// btnContainer.appendChild(doneBtn);
+
+//     undoBtn.addEventListener("click", () => {
+//       li.style.opacity = 1.05;
+//     });
+//   });
+//   input.value = "";
+// }
+
+//ul.className = "todoList";
+
+// const div = document.createElement("div");
+// div.className = "todoResult";
+
+// div.appendChild(ul);
+// app.appendChild(div);
