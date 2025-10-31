@@ -3,10 +3,8 @@ import "bootstrap/dist/css/bootstrap.min.css";
 
 //Hämta element
 
-const app = document.getElementById("app");
 const addBtn = document.getElementById("addBtn");
 const input = document.getElementById("newTodo");
-const deleteAllBtn = document.getElementById("deleteAll");
 const ul = document.getElementById("doList");
 
 // Todo-klass

@@ -12,14 +12,6 @@
   padding: 5px;
 }
 
-.done {
-  opacity: 0.5;
-}
-
-#btnContainer {
-  padding: 2rem;
-}
-
 #newTodo {
   background-color: lightcoral;
 }
